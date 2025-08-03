@@ -11,6 +11,8 @@ public class ElevatorCar {
         this.direction = Direction.UP; // default
         this.status = Status.IDLE;    // assume an enum exists
     }
+
+
     void move(int destinationFloor, Direction direction){
         System.out.println("lift moved from " + currentFloor + " to " + destinationFloor);
         currentFloor = destinationFloor;

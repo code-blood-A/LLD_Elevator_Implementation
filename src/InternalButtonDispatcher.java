@@ -1,15 +1,21 @@
 import java.util.List;
 
 public class InternalButtonDispatcher {
-    List<ElevatorController> elevatorControllerList;
+    List<ElevatorCar> elevatorCars;
+    ElevatorController elevatorController;
 
-    public InternalButtonDispatcher(List<ElevatorController> elevatorControllerList) {
-        this.elevatorControllerList = elevatorControllerList;
+    public InternalButtonDispatcher(List<ElevatorCar> elevatorCars, ElevatorController elevatorController) {
+        this.elevatorCars = elevatorCars;
+        this.elevatorController=elevatorController;
     }
 
     //this algo will find an elevator and submit the request to that elevator controller
     void submitRequest(int floor, Direction direction){
-        int elevator_id = 1;
-        elevatorControllerList.get(0).acceptNewRequest(elevator_id, floor, direction);
+
+
+//        logic to find elevator
+
+        ElevatorCar elevatorCar=new ElevatorCar();
+        elevatorController.acceptNewRequest(elevatorCar, floor, direction);
     }
 }

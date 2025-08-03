@@ -7,12 +7,10 @@ import java.util.List;
 public class Main {
     public static void main(String[] args) {
         ElevatorCar e1 = new ElevatorCar(1, 0);
-        ElevatorController controller1 = new ElevatorController(e1);
+        ElevatorController controller = new ElevatorController();
 
-        List<ElevatorController> elevatorControllerList = new ArrayList<>();
-        elevatorControllerList.add(controller1);
-
-        InternalButtonDispatcher dispatcher = new InternalButtonDispatcher(elevatorControllerList);
+        List<ElevatorCar> elevatorCarList=new ArrayList<>();
+        InternalButtonDispatcher dispatcher = new InternalButtonDispatcher(elevatorCarList,controller);
 
         InternalButton internalButton = new InternalButton(dispatcher);
         internalButton.pressButton(5, Direction.UP);
